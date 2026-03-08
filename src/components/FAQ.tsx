@@ -37,7 +37,7 @@ export default function FAQ() {
     const { ref, isVisible } = useReveal()
 
     return (
-        <section id="faq" className="section-padding relative bg-white">
+        <section id="faq" className="section-padding relative bg-white overflow-hidden">
             <div className="max-w-3xl mx-auto relative z-10 px-6">
                 {/* Header */}
                 <div ref={ref} className={`text-center mb-16 reveal ${isVisible ? 'visible' : ''}`}>

@@ -44,7 +44,7 @@ export default function Features() {
     const { ref, isVisible } = useReveal()
 
     return (
-        <section id="features" className="section-padding relative bg-white">
+        <section id="features" className="section-padding relative bg-white overflow-hidden">
             {/* Background Orb */}
             <div className="glow-orb w-[500px] h-[500px] bg-blue-600/5 top-0 right-0 animate-float-slow" />
 

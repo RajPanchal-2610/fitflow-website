@@ -29,13 +29,13 @@ export default function HowItWorks() {
     const { ref, isVisible } = useReveal()
 
     return (
-        <section id="how-it-works" className="section-padding relative">
+        <section id="how-it-works" className="section-padding relative overflow-hidden">
             <div className="glow-orb w-[400px] h-[400px] bg-cyan-600/8 bottom-0 right-0 animate-float-slow" />
 
             <div className="max-w-5xl mx-auto relative z-10">
                 {/* Header */}
                 <div ref={ref} className={`text-center mb-16 reveal ${isVisible ? 'visible' : ''}`}>
-                    <p className="text-sm font-semibold uppercase tracking-widest text-emerald-400 mb-4">How It Works</p>
+                    <p className="text-sm font-semibold uppercase tracking-widest text-blue-600 mb-4 px-3 py-1 bg-blue-50 rounded-full inline-block">How It Works</p>
                     <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold mb-4">
                         Up and Running in{' '}
                         <span className="gradient-text">3 Simple Steps</span>

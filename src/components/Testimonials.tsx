@@ -59,12 +59,12 @@ export default function Testimonials() {
 
     return (
         <section id="testimonials" className="section-padding relative overflow-hidden">
-            <div className="glow-orb w-[400px] h-[400px] bg-pink-600/8 top-0 right-0 animate-float" />
+            <div className="glow-orb w-[400px] h-[400px] bg-blue-600/5 top-0 right-0 animate-float" />
 
             <div className="max-w-6xl mx-auto relative z-10">
                 {/* Header */}
                 <div ref={ref} className={`text-center mb-16 reveal ${isVisible ? 'visible' : ''}`}>
-                    <p className="text-sm font-semibold uppercase tracking-widest text-pink-400 mb-4">Testimonials</p>
+                    <p className="text-sm font-semibold uppercase tracking-widest text-blue-600 mb-4 px-3 py-1 bg-blue-50 rounded-full inline-block">Testimonials</p>
                     <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold mb-4">
                         Loved by{' '}
                         <span className="gradient-text">Gym Owners</span>{' '}
@@ -75,18 +75,18 @@ export default function Testimonials() {
                     </p>
                 </div>
 
-                {/* Testimonial Cards */}
-                <div className="relative">
-                    <div className="overflow-hidden">
+                <div className="relative group">
+                    <div className="overflow-hidden px-4 -mx-4">
                         <div
-                            className="flex gap-6 transition-transform duration-500 ease-out"
-                            style={{ transform: `translateX(-${activeIndex * (100 / visibleCount + 2)}%)` }}
+                            className="flex transition-transform duration-500 ease-[cubic-bezier(0.25,1,0.5,1)]"
+                            style={{
+                                transform: `translateX(-${activeIndex * (100 / (typeof window !== 'undefined' && window.innerWidth < 640 ? 1 : window.innerWidth < 1024 ? 2 : 3))}%)`,
+                            }}
                         >
                             {testimonials.map((t, i) => (
                                 <div
                                     key={i}
-                                    className="min-w-[calc(33.333%-1rem)] max-w-[calc(33.333%-1rem)] shrink-0 hidden md:block"
-                                    style={{ minWidth: `calc(${100 / visibleCount}% - 1rem)` }}
+                                    className="w-full sm:w-1/2 lg:w-1/3 shrink-0 px-3"
                                 >
                                     <TestimonialCard testimonial={t} />
                                 </div>
@@ -94,38 +94,41 @@ export default function Testimonials() {
                         </div>
                     </div>
 
-                    {/* Mobile: Single card view */}
-                    <div className="md:hidden">
-                        <TestimonialCard testimonial={testimonials[activeIndex]} />
-                    </div>
-
-                    {/* Navigation */}
-                    <div className="flex items-center justify-center gap-4 mt-8">
+                    {/* Navigation Controls */}
+                    <div className="flex items-center justify-center gap-6 mt-12">
                         <button
                             onClick={prev}
                             disabled={activeIndex === 0}
-                            className="w-10 h-10 rounded-full border border-border-medium flex items-center justify-center text-zinc-400 hover:text-white hover:border-violet-500/50 transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+                            className="w-12 h-12 rounded-full border border-slate-200 flex items-center justify-center text-slate-400 hover:text-blue-600 hover:border-blue-200 hover:bg-blue-50 transition-all disabled:opacity-20 disabled:cursor-not-allowed shadow-sm"
+                            aria-label="Previous testimonial"
                         >
-                            <ChevronLeft className="w-5 h-5" />
+                            <ChevronLeft className="w-6 h-6" />
                         </button>
 
-                        <div className="flex gap-1.5">
-                            {Array.from({ length: maxIndex + 1 }).map((_, i) => (
-                                <button
-                                    key={i}
-                                    onClick={() => setActiveIndex(i)}
-                                    className={`h-1.5 rounded-full transition-all duration-300 ${i === activeIndex ? 'w-8 bg-gradient-to-r from-violet-500 to-blue-500' : 'w-1.5 bg-zinc-700 hover:bg-zinc-500'
-                                        }`}
-                                />
-                            ))}
+                        <div className="flex gap-2">
+                            {testimonials.map((_, i) => {
+                                // Determine how many dots to show 
+                                const dotCount = typeof window !== 'undefined' && window.innerWidth < 640 ? testimonials.length : window.innerWidth < 1024 ? testimonials.length - 1 : testimonials.length - 2;
+                                if (i > Math.max(0, dotCount - 1)) return null;
+                                return (
+                                    <button
+                                        key={i}
+                                        onClick={() => setActiveIndex(i)}
+                                        className={`h-2 rounded-full transition-all duration-300 ${i === activeIndex ? 'w-10 bg-blue-600' : 'w-2 bg-slate-200 hover:bg-slate-300'
+                                            }`}
+                                        aria-label={`Go to slide ${i + 1}`}
+                                    />
+                                )
+                            })}
                         </div>
 
                         <button
                             onClick={next}
-                            disabled={activeIndex >= maxIndex}
-                            className="w-10 h-10 rounded-full border border-border-medium flex items-center justify-center text-zinc-400 hover:text-white hover:border-violet-500/50 transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+                            disabled={activeIndex >= (typeof window !== 'undefined' && window.innerWidth < 640 ? testimonials.length - 1 : window.innerWidth < 1024 ? testimonials.length - 2 : testimonials.length - 3)}
+                            className="w-12 h-12 rounded-full border border-slate-200 flex items-center justify-center text-slate-400 hover:text-blue-600 hover:border-blue-200 hover:bg-blue-50 transition-all disabled:opacity-20 disabled:cursor-not-allowed shadow-sm"
+                            aria-label="Next testimonial"
                         >
-                            <ChevronRight className="w-5 h-5" />
+                            <ChevronRight className="w-6 h-6" />
                         </button>
                     </div>
                 </div>

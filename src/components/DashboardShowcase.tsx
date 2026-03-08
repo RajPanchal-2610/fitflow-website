@@ -68,7 +68,7 @@ export default function DashboardShowcase() {
                                 {/* Main Content */}
                                 <div className="flex-1 min-w-0">
                                     {/* Stats Row */}
-                                    <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
                                         {[
                                             { label: 'Active Members', value: '1,247', change: '+12%', color: 'from-blue-500 to-sky-600' },
                                             { label: 'Monthly Revenue', value: '₹4,85,000', change: '+8%', color: 'from-emerald-500 to-teal-600' },

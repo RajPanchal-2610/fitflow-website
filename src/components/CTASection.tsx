@@ -30,7 +30,10 @@ export default function CTASection() {
                             Join 500+ gym owners who are already managing smarter with FitFlow. Start your free trial today — no credit card needed.
                         </p>
                         <div className="flex flex-col items-center justify-center gap-6">
-                            <a href="#pricing" className="btn-primary text-lg px-10 py-4 shadow-xl shadow-blue-600/20">
+                            <a
+                                href={`${import.meta.env.VITE_DASHBOARD_URL}/auth/register`}
+                                className="btn-primary text-lg px-10 py-4 shadow-xl shadow-blue-600/20"
+                            >
                                 Start Your 14-Day Free Trial
                                 <ArrowRight className="w-5 h-5" />
                             </a>

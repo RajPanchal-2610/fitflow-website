@@ -11,7 +11,7 @@ export default function SocialProof() {
     const { ref, isVisible } = useReveal()
 
     return (
-        <section className="relative py-16 border-y border-border-subtle">
+        <section className="relative py-16 border-y border-border-subtle overflow-hidden">
             {/* Subtle gradient line */}
             <div className="absolute top-0 left-1/2 -translate-x-1/2 w-1/2 h-px bg-gradient-to-r from-transparent via-violet-500/40 to-transparent" />
 
@@ -21,7 +21,7 @@ export default function SocialProof() {
             >
                 {stats.map((stat, i) => (
                     <div key={stat.label} className={`reveal-delay-${i + 1}`}>
-                        <p className="text-3xl sm:text-4xl font-extrabold gradient-text mb-2">{stat.value}</p>
+                        <p className="text-2xl sm:text-4xl font-extrabold gradient-text mb-2">{stat.value}</p>
                         <p className="text-sm text-zinc-500">{stat.label}</p>
                     </div>
                 ))}

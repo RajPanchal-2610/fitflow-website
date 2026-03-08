@@ -23,17 +23,17 @@ export default function Navbar() {
         <nav
             id="navbar"
             className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled
-                ? 'glass-strong shadow-xl shadow-blue-500/5 py-1'
-                : 'bg-transparent py-3'
+                ? 'glass-strong shadow-xl shadow-blue-500/5 py-1.5'
+                : 'bg-transparent py-2.5 sm:py-4'
                 }`}
         >
-            <div className="max-w-7xl mx-auto px-6 h-[72px] flex items-center justify-between">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between">
                 {/* Logo */}
-                <a href="#" className="flex items-center gap-3 group">
-                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 via-sky-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-blue-500/20 group-hover:shadow-blue-500/40 transition-all duration-300">
-                        <Dumbbell className="w-6 h-6 text-white" />
+                <a href="#" className="flex items-center gap-2.5 group">
+                    <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-blue-600 via-sky-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-blue-500/20 group-hover:shadow-blue-500/40 transition-all duration-300">
+                        <Dumbbell className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
                     </div>
-                    <span className="text-2xl font-black tracking-tight text-slate-900">
+                    <span className="text-xl sm:text-2xl font-black tracking-tight text-slate-900">
                         Fit<span className="gradient-text">Flow</span>
                     </span>
                 </a>
@@ -44,7 +44,7 @@ export default function Navbar() {
                         <a
                             key={link.href}
                             href={link.href}
-                            className="text-sm font-bold text-slate-500 hover:text-blue-600 transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-blue-600 after:transition-all after:duration-300 hover:after:w-full lowercase tracking-wide"
+                            className="text-sm font-bold text-slate-500 hover:text-blue-600 transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-blue-600 after:transition-all after:duration-300 hover:after:w-full tracking-wide"
                         >
                             {link.label}
                         </a>
@@ -53,10 +53,16 @@ export default function Navbar() {
 
                 {/* CTA */}
                 <div className="hidden md:flex items-center gap-4">
-                    <a href="#pricing" className="text-sm font-bold text-slate-500 hover:text-slate-900 transition-colors px-4 py-2">
+                    <a
+                        href={`${import.meta.env.VITE_DASHBOARD_URL}/auth`}
+                        className="text-sm font-bold text-slate-500 hover:text-slate-900 transition-colors px-4 py-2"
+                    >
                         Log In
                     </a>
-                    <a href="#pricing" className="btn-primary !py-3 !px-6 !text-sm !rounded-xl font-bold tracking-tight shadow-blue-600/10 hover:shadow-blue-600/20">
+                    <a
+                        href={`${import.meta.env.VITE_DASHBOARD_URL}/auth/register`}
+                        className="btn-primary !py-3 !px-6 !text-sm !rounded-xl font-bold tracking-tight shadow-blue-600/10 hover:shadow-blue-600/20"
+                    >
                         Start Free Trial
                     </a>
                 </div>
@@ -64,34 +70,39 @@ export default function Navbar() {
                 {/* Mobile Toggle */}
                 <button
                     onClick={() => setMobileOpen(!mobileOpen)}
-                    className="md:hidden w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center text-slate-600 hover:text-blue-600 transition-colors"
+                    className="md:hidden w-9 h-9 rounded-lg bg-slate-100 flex items-center justify-center text-slate-600 hover:text-blue-600 transition-colors"
                     aria-label="Toggle menu"
                 >
-                    {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+                    {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
                 </button>
             </div>
 
-            {/* Mobile Menu */}
             <div
-                className={`md:hidden absolute top-[85px] left-6 right-6 glass-strong rounded-3xl border border-slate-200 shadow-2xl shadow-blue-500/10 overflow-hidden transition-all duration-500 ${mobileOpen ? 'max-h-[500px] opacity-100 translate-y-0' : 'max-h-0 opacity-0 -translate-y-4'
+                className={`md:hidden absolute top-[calc(100%+0.5rem)] left-4 right-4 glass-strong rounded-2xl border border-slate-200 shadow-2xl shadow-blue-500/10 overflow-hidden transition-all duration-500 ${mobileOpen ? 'max-h-[500px] opacity-100 translate-y-0' : 'max-h-0 opacity-0 -translate-y-4'
                     }`}
             >
-                <div className="px-8 py-8 flex flex-col gap-6">
+                <div className="px-6 py-6 flex flex-col gap-4">
                     {navLinks.map((link) => (
                         <a
                             key={link.href}
                             href={link.href}
                             onClick={() => setMobileOpen(false)}
-                            className="text-slate-500 hover:text-blue-600 font-bold transition-all py-2 text-xl tracking-tight"
+                            className="text-slate-500 hover:text-blue-600 font-bold transition-all py-1.5 text-lg tracking-tight"
                         >
                             {link.label}
                         </a>
                     ))}
-                    <div className="pt-6 border-t border-slate-100 flex flex-col gap-4">
-                        <a href="#pricing" className="text-slate-500 hover:text-slate-900 font-bold py-2 text-center text-lg">
+                    <div className="pt-4 border-t border-slate-100 flex flex-col gap-3">
+                        <a
+                            href={`${import.meta.env.VITE_DASHBOARD_URL}/auth`}
+                            className="text-slate-500 hover:text-slate-900 font-bold py-2 text-center text-base"
+                        >
                             Log In
                         </a>
-                        <a href="#pricing" className="btn-primary justify-center !text-lg !py-4 font-bold shadow-blue-600/20">
+                        <a
+                            href={`${import.meta.env.VITE_DASHBOARD_URL}/auth/register`}
+                            className="btn-primary justify-center !text-base !py-3 font-bold shadow-blue-600/20"
+                        >
                             Start Free Trial
                         </a>
                     </div>
