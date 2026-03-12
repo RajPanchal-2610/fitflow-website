@@ -1,90 +1,176 @@
-import { Users, CreditCard, BarChart3, Dumbbell, UserCheck, Bell } from 'lucide-react'
-import { useReveal } from '@/hooks/useReveal'
+import { Users, CreditCard, BarChart3, Dumbbell, UserCheck, Bell, ChevronRight, CheckCircle2 } from 'lucide-react'
+import { motion, AnimatePresence } from 'framer-motion'
+import { useState } from 'react'
 
 const features = [
     {
+        id: 'members',
         icon: Users,
         title: 'Member Management',
-        description: 'Track every member\'s journey from day one. Add, edit, and manage memberships with powerful search and filters.',
-        gradient: 'from-violet-500 to-purple-600',
+        subtitle: 'Digital Directory & Profiles',
+        description: 'Effortlessly oversee your gym community. Access comprehensive member profiles, track active memberships, and manage digital waivers from any device.',
+        points: ['Profile Management', 'Membership Lifecycle', 'Integrated Member View', 'Digital Onboarding'],
+        color: 'blue',
     },
     {
+        id: 'plans',
+        icon: ChevronRight, // Will replace with a better icon if needed, but keeping consistent for now
+        title: 'Membership Plans',
+        subtitle: 'Flexible Plan Structuring',
+        description: 'Create and manage diverse membership tiers. Whether it is monthly recurring or fixed-term packages, FitFlow gives you total pricing flexibility.',
+        points: ['Custom Plan Creation', 'Duration Management', 'Pricing Flexibility', 'Renewal Automation'],
+        color: 'indigo',
+    },
+    {
+        id: 'payments',
         icon: CreditCard,
         title: 'Payment Tracking',
-        description: 'Never miss a payment. Auto-track dues in ₹, generate invoices, and get alerts for pending collections.',
-        gradient: 'from-emerald-500 to-green-600',
+        subtitle: 'Automated Billing & Invoicing',
+        description: 'Track every transaction and pending due. Generate GST-compliant invoices and monitor your gym financial health with real-time collection data.',
+        points: ['Invoice Generation', 'Pending Dues Tracking', 'Revenue Overview', 'GST-Ready Billing'],
+        color: 'emerald',
     },
     {
+        id: 'analytics',
         icon: BarChart3,
-        title: 'Revenue Analytics',
-        description: 'Real-time revenue charts, membership distribution, and financial insights to make smarter business decisions.',
-        gradient: 'from-blue-500 to-cyan-600',
+        title: 'Business Analytics',
+        subtitle: 'Data-Driven Growth',
+        description: 'Gain a competitive edge with comprehensive business intelligence. Track your gym growth trends, analyze revenue peaks, and make informed decisions with detailed reports.',
+        points: ['Revenue Reports', 'Growth Forecaster', 'Peak Time Analysis', 'Dashboard Insights'],
+        color: 'indigo',
     },
     {
+        id: 'inventory',
         icon: Dumbbell,
-        title: 'Inventory Management',
-        description: 'Track equipment, categories, vendors, and maintenance schedules. Never let a treadmill break unnoticed.',
-        gradient: 'from-amber-500 to-orange-600',
+        title: 'Inventory Control',
+        subtitle: 'Equipment Asset Tracking',
+        description: 'Never lose track of your assets. Manage equipment inventory, track maintenance schedules, and monitor hardware health across your facility.',
+        points: ['Asset Management', 'Equipment Status', 'Request Logging', 'Inventory Audit'],
+        color: 'orange',
     },
     {
+        id: 'staff',
         icon: UserCheck,
-        title: 'Staff & Attendance',
-        description: 'Manage your team with daily attendance tracking, role assignments, and performance monitoring.',
-        gradient: 'from-pink-500 to-rose-600',
-    },
-    {
-        icon: Bell,
-        title: 'Smart Alerts',
-        description: 'Get notified about expiring memberships, pending dues, and equipment maintenance — before it\'s too late.',
-        gradient: 'from-cyan-500 to-teal-600',
+        title: 'Staff & Roles',
+        subtitle: 'Team Access Control',
+        description: 'Empower your team with granular permissions. Assign specific roles to trainers, receptionists, and managers to secure your sensitive data.',
+        points: ['Custom Role Design', 'Access Management', 'Staff Performance', 'Secure Permissions'],
+        color: 'rose',
     },
 ]
 
 export default function Features() {
-    const { ref, isVisible } = useReveal()
+    const [activeIndex, setActiveIndex] = useState(0)
 
     return (
-        <section id="features" className="section-padding relative bg-white overflow-hidden">
-            {/* Background Orb */}
-            <div className="glow-orb w-[500px] h-[500px] bg-blue-600/5 top-0 right-0 animate-float-slow" />
-
-            <div className="max-w-6xl mx-auto relative z-10 px-6">
-                {/* Header */}
-                <div ref={ref} className={`text-center mb-16 reveal ${isVisible ? 'visible' : ''}`}>
-                    <p className="text-sm font-semibold uppercase tracking-widest text-blue-600 mb-4 px-3 py-1 bg-blue-50 rounded-full inline-block">Features</p>
-                    <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold mb-4 text-slate-900">
-                        Everything You Need to{' '}
-                        <span className="gradient-text">Run a Modern Gym</span>
-                    </h2>
-                    <p className="text-slate-500 max-w-2xl mx-auto text-lg leading-relaxed">
-                        From member sign-ups to revenue reports, FitFlow handles it all so you can focus on what matters — your members.
-                    </p>
+        <section id="features" className="py-32 bg-white relative overflow-hidden">
+            {/* Background Decorations */}
+            <div className="absolute inset-0 z-0 opacity-40">
+                <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:32px_32px]" />
+            </div>
+            
+            <div className="max-w-7xl mx-auto relative z-10 px-6">
+                <div className="mb-20">
+                    <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                    >
+                        <p className="text-sm font-bold uppercase tracking-[0.2em] text-blue-600 mb-4 flex items-center gap-2">
+                            <span className="w-8 h-[2px] bg-blue-600" />
+                            Core Capabilities
+                        </p>
+                        <h2 className="text-4xl sm:text-6xl font-black mb-6 text-slate-900 leading-[1.1]">
+                            The Foundation of <br />
+                            <span className="gradient-text">Modern Management</span>
+                        </h2>
+                    </motion.div>
                 </div>
 
-                {/* Feature Grid */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {features.map((feature, i) => (
-                        <FeatureCard key={feature.title} feature={feature} index={i} />
-                    ))}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center min-h-[500px]">
+                    {/* Left Side: Navigation (Feature Names) */}
+                    <div className="lg:col-span-4 space-y-2">
+                        {features.map((feature, i) => {
+                            const isActive = activeIndex === i
+                            
+                            return (
+                                <button
+                                    key={feature.id}
+                                    onMouseEnter={() => setActiveIndex(i)}
+                                    onClick={() => setActiveIndex(i)}
+                                    className={`w-full group px-8 py-6 rounded-3xl text-left transition-all duration-300 relative ${
+                                        isActive 
+                                        ? 'bg-blue-600 shadow-2xl shadow-blue-500/20' 
+                                        : 'hover:bg-slate-50 grayscale opacity-70 hover:opacity-100 hover:grayscale-0'
+                                    }`}
+                                >
+                                    <div className="flex items-center gap-4">
+                                        <feature.icon className={`w-5 h-5 transition-colors duration-300 ${
+                                            isActive ? 'text-white' : 'text-slate-400'
+                                        }`} />
+                                        <span className={`text-lg font-bold transition-colors duration-300 ${
+                                            isActive ? 'text-white' : 'text-slate-600 group-hover:text-slate-900'
+                                        }`}>
+                                            {feature.title}
+                                        </span>
+                                    </div>
+                                    {isActive && (
+                                        <motion.div 
+                                            layoutId="active-nav"
+                                            className="absolute inset-0 border-2 border-blue-600 rounded-3xl"
+                                            transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
+                                        />
+                                    )}
+                                </button>
+                            )
+                        })}
+                    </div>
+
+                    {/* Right Side: Showcase (Description) */}
+                    <div className="lg:col-span-8">
+                        <div className="relative p-10 sm:p-16 rounded-[3rem] bg-slate-50 border border-slate-100 min-h-[480px] flex flex-col justify-center overflow-hidden">
+                            {/* Dynamic Background Blob */}
+                            <div className="absolute top-0 right-0 w-80 h-80 bg-blue-500/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
+                            
+                            <AnimatePresence mode="wait">
+                                <motion.div
+                                    key={activeIndex}
+                                    initial={{ opacity: 0, x: 20 }}
+                                    animate={{ opacity: 1, x: 0 }}
+                                    exit={{ opacity: 0, x: -20 }}
+                                    transition={{ duration: 0.4, ease: "easeOut" }}
+                                    className="relative z-10"
+                                >
+                                    <div className="space-y-8">
+                                        <div className="space-y-4">
+                                            <span className="inline-block px-4 py-1 rounded-full bg-blue-50 text-blue-600 text-xs font-bold uppercase tracking-widest border border-blue-100 shadow-sm">
+                                                {features[activeIndex].subtitle}
+                                            </span>
+                                            <h3 className="text-3xl sm:text-5xl font-black text-slate-900">
+                                                {features[activeIndex].title}
+                                            </h3>
+                                            <p className="text-xl text-slate-500 leading-relaxed font-medium max-w-2xl">
+                                                {features[activeIndex].description}
+                                            </p>
+                                        </div>
+
+                                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4 pt-8 border-t border-slate-200">
+                                            {features[activeIndex].points.map((point) => (
+                                                <div key={point} className="flex items-center gap-3">
+                                                    <div className="w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center">
+                                                        <CheckCircle2 className="w-3.5 h-3.5 text-blue-600" />
+                                                    </div>
+                                                    <span className="font-bold text-slate-700">{point}</span>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </div>
+                                </motion.div>
+                            </AnimatePresence>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
-    )
-}
-
-function FeatureCard({ feature, index }: { feature: typeof features[0]; index: number }) {
-    const { ref, isVisible } = useReveal()
-
-    return (
-        <div
-            ref={ref}
-            className={`reveal reveal-delay-${(index % 3) + 1} ${isVisible ? 'visible' : ''} group bg-white border border-slate-100 rounded-2xl p-8 hover:bg-slate-50 hover:border-blue-200 hover:shadow-xl hover:shadow-blue-500/5 transition-all duration-500 cursor-default shadow-sm`}
-        >
-            <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${feature.gradient} flex items-center justify-center mb-6 shadow-md group-hover:scale-110 transition-transform duration-300`}>
-                <feature.icon className="w-7 h-7 text-white" />
-            </div>
-            <h3 className="text-xl font-bold mb-3 text-slate-900">{feature.title}</h3>
-            <p className="text-base text-slate-500 leading-relaxed">{feature.description}</p>
-        </div>
     )
 }

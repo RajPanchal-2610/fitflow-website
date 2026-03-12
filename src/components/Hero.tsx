@@ -3,7 +3,7 @@ import dashboardMockup from '@/assets/dashboard.png'
 
 export default function Hero() {
     return (
-        <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden pt-[72px]">
+        <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden pt-32 sm:pt-40 pb-32">
             {/* Background Gradient Orbs */}
             <div className="glow-orb w-[600px] h-[600px] bg-blue-600/10 -top-40 -left-40 animate-float" />
             <div className="glow-orb w-[500px] h-[500px] bg-sky-600/10 top-1/3 -right-32 animate-float-slow" />
@@ -19,12 +19,6 @@ export default function Hero() {
             />
 
             <div className="relative z-10 max-w-5xl mx-auto px-6 text-center">
-                {/* Badge */}
-                <div className="animate-fade-in inline-flex items-center gap-2 px-4 py-2 rounded-full border border-slate-200 bg-slate-50/50 mb-8 shadow-sm">
-                    <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse" />
-                    <span className="text-sm text-slate-600 font-medium">Trusted by 500+ gyms across India</span>
-                </div>
-
                 {/* Headline */}
                 <h1 className="animate-slide-up text-4xl sm:text-6xl lg:text-7xl font-extrabold leading-[1.1] tracking-tight mb-6 text-slate-900">
                     The Smarter Way to{' '}

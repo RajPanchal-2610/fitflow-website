@@ -1,7 +1,7 @@
 import { useReveal } from '@/hooks/useReveal'
 
 const stats = [
-    { value: '500+', label: 'Gyms Powered' },
+    { value: 'PAN India', label: 'Presence' },
     { value: '1,00,000+', label: 'Members Managed' },
     { value: '₹10 Cr+', label: 'Payments Processed' },
     { value: '99.9%', label: 'Uptime' },
