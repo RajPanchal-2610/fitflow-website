@@ -255,6 +255,22 @@ body {
     .reveal-delay-5 {
         transition-delay: 0.5s;
     }
+
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+    .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+
+    @keyframes overflow-bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-4px); }
+    }
+    .animate-bounce-subtle {
+        animation: overflow-bounce 2s ease-in-out infinite;
+    }
 }
 
 /* ===== Scrollbar ===== */

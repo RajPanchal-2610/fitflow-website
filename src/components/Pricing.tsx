@@ -143,8 +143,8 @@ export default function Pricing() {
                                 text={interval === 'month' ? 'monthly' : interval === 'year' ? 'yearly' : interval}
                                 selected={(interval === 'year' && yearly) || (interval === 'month' && !yearly)}
                                 setSelected={() => handleToggle(interval)}
-                                discount={interval === 'year'}
-                                discountLabel={savings > 0 ? `Save ${savings}%` : undefined}
+                                discount={interval === 'year' && yearly && savings > 0}
+                                discountLabel={`Save ${savings}%`}
                             />
                         ))}
                     </div>
@@ -199,13 +199,12 @@ function PricingCard({ plan, yearly, index }: { plan: Plan; yearly: boolean; ind
                 </div>
             )}
 
-            <div className="rounded-[23px] p-6 sm:p-8 h-full flex flex-col bg-white">
+            <div className="rounded-[23px] p-5 sm:p-8 h-full flex flex-col bg-white">
                 <div className="mb-8">
                     <h3 className="text-2xl font-extrabold mb-2 text-slate-900">{plan.name}</h3>
-                    {/* <p className="text-sm text-slate-500 font-medium leading-relaxed min-h-[40px]">{plan.description}</p> */}
                 </div>
 
-                <div className="mb-8 p-6 bg-slate-50 rounded-2xl border border-slate-100">
+                <div className="mb-8 p-4 sm:p-6 bg-slate-50 rounded-2xl border border-slate-100">
                     <div className="flex items-baseline gap-2">
                         <NumberFlow
                             value={priceData.price}
@@ -221,7 +220,7 @@ function PricingCard({ plan, yearly, index }: { plan: Plan; yearly: boolean; ind
                                 easing: "ease-out",
                             }}
                             willChange
-                            className="text-3xl sm:text-4xl font-black text-slate-900 font-variant-numeric: tabular-nums"
+                            className="text-2xl sm:text-4xl font-black text-slate-900 font-variant-numeric: tabular-nums"
                         />
                         <span className="text-slate-400 text-sm font-bold uppercase tracking-tight">/{interval}</span>
                     </div>

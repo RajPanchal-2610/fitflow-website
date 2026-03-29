@@ -1,17 +1,21 @@
 import { useState, useEffect } from 'react'
 import { Menu, X, Dumbbell } from 'lucide-react'
+import { Link, useLocation } from 'react-router-dom'
 
 const navLinks = [
-    { label: 'Features', href: '#features' },
-    { label: 'How It Works', href: '#how-it-works' },
-    { label: 'Pricing', href: '#pricing' },
-    { label: 'Testimonials', href: '#testimonials' },
-    { label: 'FAQ', href: '#faq' },
+    { label: 'Home', href: '/' },
+    { label: 'Features', href: '/#features' },
+    { label: 'How It Works', href: '/#how-it-works' },
+    { label: 'Pricing', href: '/#pricing' },
+    { label: 'Testimonials', href: '/#testimonials' },
+    { label: 'FAQ', href: '/#faq' },
 ]
 
 export default function Navbar() {
     const [scrolled, setScrolled] = useState(false)
     const [mobileOpen, setMobileOpen] = useState(false)
+    const location = useLocation()
+    const isHome = location.pathname === '/'
 
     useEffect(() => {
         const handleScroll = () => setScrolled(window.scrollY > 20)
@@ -19,36 +23,76 @@ export default function Navbar() {
         return () => window.removeEventListener('scroll', handleScroll)
     }, [])
 
+    const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+        if (href === '/' && isHome) {
+            e.preventDefault()
+            window.scrollTo({ top: 0, behavior: 'smooth' })
+        } else if (href.startsWith('/#') && isHome) {
+            e.preventDefault()
+            const targetId = href.split('#')[1]
+            const element = document.getElementById(targetId)
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' })
+            }
+        }
+        setMobileOpen(false)
+    }
+
     return (
         <nav
             id="navbar"
-            className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled
+            className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled || !isHome
                 ? 'glass-strong shadow-xl shadow-blue-500/5 py-1.5'
                 : 'bg-transparent py-2.5 sm:py-4'
                 }`}
         >
             <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between">
                 {/* Logo */}
-                <a href="#" className="flex items-center gap-2.5 group">
+                <Link to="/" className="flex items-center gap-2.5 group">
                     <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-blue-600 via-sky-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-blue-500/20 group-hover:shadow-blue-500/40 transition-all duration-300">
                         <Dumbbell className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
                     </div>
                     <span className="text-xl sm:text-2xl font-black tracking-tight text-slate-900">
                         Fit<span className="gradient-text">Flow</span>
                     </span>
-                </a>
+                </Link>
 
                 {/* Desktop Links */}
                 <div className="hidden md:flex items-center gap-10">
-                    {navLinks.map((link) => (
-                        <a
-                            key={link.href}
-                            href={link.href}
-                            className="text-sm font-bold text-slate-500 hover:text-blue-600 transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-blue-600 after:transition-all after:duration-300 hover:after:w-full tracking-wide"
-                        >
-                            {link.label}
-                        </a>
-                    ))}
+                    {navLinks.map((link) => {
+                        const isHash = link.href.startsWith('/#')
+                        const isHomeLink = link.href === '/'
+                        
+                        if ((isHash || isHomeLink) && isHome) {
+                            return (
+                                <a
+                                    key={link.href}
+                                    href={link.href}
+                                    onClick={(e) => handleLinkClick(e, link.href)}
+                                    className="text-sm font-bold text-slate-500 hover:text-blue-600 transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-blue-600 after:transition-all after:duration-300 hover:after:w-full tracking-wide"
+                                >
+                                    {link.label}
+                                </a>
+                            )
+                        }
+
+                        return (
+                            <Link
+                                key={link.href}
+                                to={link.href}
+                                onClick={() => setMobileOpen(false)}
+                                className="text-sm font-bold text-slate-500 hover:text-blue-600 transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-blue-600 after:transition-all after:duration-300 hover:after:w-full tracking-wide"
+                            >
+                                {link.label}
+                            </Link>
+                        )
+                    })}
+                    <Link
+                        to="/about"
+                        className="text-sm font-bold text-slate-500 hover:text-blue-600 transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-blue-600 after:transition-all after:duration-300 hover:after:w-full tracking-wide"
+                    >
+                        About
+                    </Link>
                 </div>
 
                 {/* CTA */}
@@ -71,7 +115,6 @@ export default function Navbar() {
                 <button
                     onClick={() => setMobileOpen(!mobileOpen)}
                     className="md:hidden w-9 h-9 rounded-lg bg-slate-100 flex items-center justify-center text-slate-600 hover:text-blue-600 transition-colors"
-                    aria-label="Toggle menu"
                 >
                     {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
                 </button>
@@ -82,16 +125,41 @@ export default function Navbar() {
                     }`}
             >
                 <div className="px-6 py-6 flex flex-col gap-4">
-                    {navLinks.map((link) => (
-                        <a
-                            key={link.href}
-                            href={link.href}
-                            onClick={() => setMobileOpen(false)}
-                            className="text-slate-500 hover:text-blue-600 font-bold transition-all py-1.5 text-lg tracking-tight"
-                        >
-                            {link.label}
-                        </a>
-                    ))}
+                    {navLinks.map((link) => {
+                        const isHash = link.href.startsWith('/#')
+                        const isHomeLink = link.href === '/'
+
+                        if ((isHash || isHomeLink) && isHome) {
+                            return (
+                                <a
+                                    key={link.href}
+                                    href={link.href}
+                                    onClick={(e) => handleLinkClick(e, link.href)}
+                                    className="text-slate-500 hover:text-blue-600 font-bold transition-all py-1.5 text-lg tracking-tight"
+                                >
+                                    {link.label}
+                                </a>
+                            )
+                        }
+
+                        return (
+                            <Link
+                                key={link.href}
+                                to={link.href}
+                                onClick={() => setMobileOpen(false)}
+                                className="text-slate-500 hover:text-blue-600 font-bold transition-all py-1.5 text-lg tracking-tight"
+                            >
+                                {link.label}
+                            </Link>
+                        )
+                    })}
+                    <Link
+                        to="/about"
+                        onClick={() => setMobileOpen(false)}
+                        className="text-slate-500 hover:text-blue-600 font-bold transition-all py-1.5 text-lg tracking-tight"
+                    >
+                        About Us
+                    </Link>
                     <div className="pt-4 border-t border-slate-100 flex flex-col gap-3">
                         <a
                             href={`${import.meta.env.VITE_DASHBOARD_URL}/auth`}

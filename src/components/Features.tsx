@@ -87,28 +87,28 @@ export default function Features() {
                     </motion.div>
                 </div>
 
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center min-h-[500px]">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start min-h-[500px]">
                     {/* Left Side: Navigation (Feature Names) */}
-                    <div className="lg:col-span-4 space-y-2">
+                    <div className="lg:col-span-4 flex lg:flex-col overflow-x-auto lg:overflow-visible pb-4 lg:pb-0 gap-2 no-scrollbar snap-x snap-mandatory -mx-6 px-6 lg:mx-0 lg:px-0">
                         {features.map((feature, i) => {
                             const isActive = activeIndex === i
                             
                             return (
                                 <button
                                     key={feature.id}
-                                    onMouseEnter={() => setActiveIndex(i)}
+                                    onMouseEnter={() => !window.matchMedia('(max-width: 1024px)').matches && setActiveIndex(i)}
                                     onClick={() => setActiveIndex(i)}
-                                    className={`w-full group px-8 py-6 rounded-3xl text-left transition-all duration-300 relative ${
+                                    className={`flex-shrink-0 lg:w-full group px-6 lg:px-8 py-4 lg:py-6 rounded-2xl lg:rounded-3xl text-left transition-all duration-300 relative snap-center ${
                                         isActive 
-                                        ? 'bg-blue-600 shadow-2xl shadow-blue-500/20' 
-                                        : 'hover:bg-slate-50 grayscale opacity-70 hover:opacity-100 hover:grayscale-0'
+                                        ? 'bg-blue-600 shadow-xl shadow-blue-500/20' 
+                                        : 'bg-slate-50 lg:bg-transparent hover:bg-slate-50 grayscale lg:opacity-70 hover:opacity-100 hover:grayscale-0'
                                     }`}
                                 >
-                                    <div className="flex items-center gap-4">
-                                        <feature.icon className={`w-5 h-5 transition-colors duration-300 ${
+                                    <div className="flex items-center gap-3 lg:gap-4 whitespace-nowrap">
+                                        <feature.icon className={`w-4 h-4 lg:w-5 lg:h-5 transition-colors duration-300 ${
                                             isActive ? 'text-white' : 'text-slate-400'
                                         }`} />
-                                        <span className={`text-lg font-bold transition-colors duration-300 ${
+                                        <span className={`text-sm lg:text-lg font-bold transition-colors duration-300 ${
                                             isActive ? 'text-white' : 'text-slate-600 group-hover:text-slate-900'
                                         }`}>
                                             {feature.title}
@@ -117,7 +117,7 @@ export default function Features() {
                                     {isActive && (
                                         <motion.div 
                                             layoutId="active-nav"
-                                            className="absolute inset-0 border-2 border-blue-600 rounded-3xl"
+                                            className="absolute inset-0 border-2 border-blue-600 rounded-2xl lg:rounded-3xl hidden lg:block"
                                             transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
                                         />
                                     )}
@@ -128,17 +128,17 @@ export default function Features() {
 
                     {/* Right Side: Showcase (Description) */}
                     <div className="lg:col-span-8">
-                        <div className="relative p-10 sm:p-16 rounded-[3rem] bg-slate-50 border border-slate-100 min-h-[480px] flex flex-col justify-center overflow-hidden">
+                        <div className="relative p-6 sm:p-16 rounded-3xl sm:rounded-[3rem] bg-slate-50 border border-slate-100 min-h-[380px] sm:min-h-[480px] flex flex-col justify-center overflow-hidden shadow-sm">
                             {/* Dynamic Background Blob */}
                             <div className="absolute top-0 right-0 w-80 h-80 bg-blue-500/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
                             
                             <AnimatePresence mode="wait">
                                 <motion.div
                                     key={activeIndex}
-                                    initial={{ opacity: 0, x: 20 }}
-                                    animate={{ opacity: 1, x: 0 }}
-                                    exit={{ opacity: 0, x: -20 }}
-                                    transition={{ duration: 0.4, ease: "easeOut" }}
+                                    initial={{ opacity: 0, y: 10 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    exit={{ opacity: 0, y: -10 }}
+                                    transition={{ duration: 0.3, ease: "easeOut" }}
                                     className="relative z-10"
                                 >
                                     <div className="space-y-8">

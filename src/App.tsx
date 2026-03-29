@@ -1,32 +1,35 @@
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import { ReactLenis } from 'lenis/react'
 import Navbar from '@/components/Navbar'
-import Hero from '@/components/Hero'
-import Features from '@/components/Features'
-
-import HowItWorks from '@/components/HowItWorks'
-import Pricing from '@/components/Pricing'
-import Testimonials from '@/components/Testimonials'
-import FAQ from '@/components/FAQ'
-import CTASection from '@/components/CTASection'
 import Footer from '@/components/Footer'
+import ScrollToTop from '@/components/ScrollToTop'
+
+// Pages
+import Home from '@/pages/Home'
+import AboutUs from '@/pages/AboutUs'
+import ContactUs from '@/pages/ContactUs'
+import PrivacyPolicy from '@/pages/PrivacyPolicy'
+import TermsOfService from '@/pages/TermsOfService'
+import RefundPolicy from '@/pages/RefundPolicy'
 
 export default function App() {
     return (
-        <ReactLenis root>
-            <div className="min-h-screen bg-white text-slate-900">
-                <Navbar />
-                <main>
-                    <Hero />
-                    <Features />
-
-                    <HowItWorks />
-                    <Pricing />
-                    <Testimonials />
-                    <FAQ />
-                    <CTASection />
-                </main>
-                <Footer />
-            </div>
-        </ReactLenis>
+        <Router>
+            <ReactLenis root>
+                <ScrollToTop />
+                <div className="min-h-screen bg-white text-slate-900">
+                    <Navbar />
+                    <Routes>
+                        <Route path="/" element={<Home />} />
+                        <Route path="/about" element={<AboutUs />} />
+                        <Route path="/contact" element={<ContactUs />} />
+                        <Route path="/privacy" element={<PrivacyPolicy />} />
+                        <Route path="/terms" element={<TermsOfService />} />
+                        <Route path="/refund" element={<RefundPolicy />} />
+                    </Routes>
+                    <Footer />
+                </div>
+            </ReactLenis>
+        </Router>
     )
 }

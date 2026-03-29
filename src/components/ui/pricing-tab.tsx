@@ -39,15 +39,21 @@ export function Tab({
                 />
             )}
             {discount && (
-                <Badge
-                    variant="secondary"
-                    className={cn(
-                        "relative z-10 whitespace-nowrap shadow-none",
-                        selected && "bg-muted"
-                    )}
+                <motion.div
+                    initial={{ opacity: 0, scale: 0.8, x: -5 }}
+                    animate={{ opacity: 1, scale: 1, x: 0 }}
+                    transition={{ type: "spring", stiffness: 400, damping: 25 }}
                 >
-                    {discountLabel}
-                </Badge>
+                    <Badge
+                        variant="default"
+                        className={cn(
+                            "relative z-10 whitespace-nowrap shadow-sm border-0 bg-emerald-500 hover:bg-emerald-600 text-white px-2 py-0.5 text-[10px] uppercase font-black tracking-wider",
+                            !selected && "opacity-50"
+                        )}
+                    >
+                        {discountLabel}
+                    </Badge>
+                </motion.div>
             )}
         </button>
     )
