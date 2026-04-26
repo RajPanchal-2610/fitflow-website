@@ -3,6 +3,7 @@ import { ReactLenis } from 'lenis/react'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import ScrollToTop from '@/components/ScrollToTop'
+import PromoBanner from '@/components/PromoBanner'
 
 // Pages
 import Home from '@/pages/Home'
@@ -17,7 +18,8 @@ export default function App() {
         <Router>
             <ReactLenis root>
                 <ScrollToTop />
-                <div className="min-h-screen bg-white text-slate-900">
+                <div className="min-h-screen bg-white text-slate-900" style={{ paddingTop: 'var(--banner-height, 0px)' }}>
+                    <PromoBanner />
                     <Navbar />
                     <Routes>
                         <Route path="/" element={<Home />} />
