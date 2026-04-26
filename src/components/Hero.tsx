@@ -3,7 +3,13 @@ import dashboardMockup from '@/assets/dashboard.png'
 
 export default function Hero() {
     return (
-        <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden pt-32 sm:pt-40 pb-32">
+        <section 
+            id="hero" 
+            className="relative min-h-screen flex items-center justify-center overflow-hidden pb-32"
+            style={{ 
+                paddingTop: 'calc(var(--banner-height, 0px) + var(--navbar-height, 0px) + 3rem)' 
+            }}
+        >
             {/* Background Gradient Orbs */}
             <div className="glow-orb w-[600px] h-[600px] bg-blue-600/10 -top-40 -left-40 animate-float" />
             <div className="glow-orb w-[500px] h-[500px] bg-sky-600/10 top-1/3 -right-32 animate-float-slow" />

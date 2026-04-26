@@ -20,7 +20,21 @@ export default function Navbar() {
     useEffect(() => {
         const handleScroll = () => setScrolled(window.scrollY > 20)
         window.addEventListener('scroll', handleScroll)
-        return () => window.removeEventListener('scroll', handleScroll)
+
+        const updateHeight = () => {
+            const navElement = document.getElementById('navbar');
+            if (navElement) {
+                document.documentElement.style.setProperty('--navbar-height', `${navElement.offsetHeight}px`);
+            }
+        };
+
+        updateHeight();
+        window.addEventListener('resize', updateHeight);
+
+        return () => {
+            window.removeEventListener('scroll', handleScroll);
+            window.removeEventListener('resize', updateHeight);
+        }
     }, [])
 
     const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
@@ -42,7 +56,7 @@ export default function Navbar() {
         <nav
             id="navbar"
             style={{ top: 'var(--banner-height, 0px)' }}
-            className={`fixed left-0 right-0 z-50 transition-all duration-500 ${scrolled || !isHome
+            className={`fixed left-0 right-0 z-[150] transition-all duration-500 ${scrolled || !isHome
                 ? 'glass-strong shadow-xl shadow-blue-500/5 py-1.5'
                 : 'bg-transparent py-2.5 sm:py-4'
                 }`}

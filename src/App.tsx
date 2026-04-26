@@ -18,7 +18,7 @@ export default function App() {
         <Router>
             <ReactLenis root>
                 <ScrollToTop />
-                <div className="min-h-screen bg-white text-slate-900" style={{ paddingTop: 'var(--banner-height, 0px)' }}>
+                <div className="min-h-screen bg-white text-slate-900">
                     <PromoBanner />
                     <Navbar />
                     <Routes>

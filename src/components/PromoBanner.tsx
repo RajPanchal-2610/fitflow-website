@@ -13,10 +13,12 @@ export default function PromoBanner() {
     const [isVisible, setIsVisible] = useState(true);
     const [loading, setLoading] = useState(true);
 
+    const bannerRef = useState<HTMLDivElement | null>(null)[0];
+    const [height, setHeight] = useState(0);
+
     useEffect(() => {
         const fetchPromoCoupon = async () => {
             try {
-                // Fetch the latest active coupon
                 const { data, error } = await supabase
                     .from('coupons')
                     .select('*, usage:coupon_usage(count)')
@@ -25,11 +27,7 @@ export default function PromoBanner() {
 
                 if (error) throw error;
 
-                // Find first coupon that has usage < 20
-                const validCoupon = data?.find((c: any) => {
-                    const usageCount = c.usage?.[0]?.count || 0;
-                    return usageCount < 20;
-                });
+                const validCoupon = data?.find((c: any) => (c as any).show_in_banners && (c.usage?.[0]?.count || 0) < 20);
 
                 if (validCoupon) {
                     setCoupon({
@@ -48,11 +46,23 @@ export default function PromoBanner() {
     }, []);
 
     useEffect(() => {
-        if (isVisible && coupon) {
-            document.documentElement.style.setProperty('--banner-height', '44px');
-        } else {
+        if (!isVisible || !coupon) {
             document.documentElement.style.setProperty('--banner-height', '0px');
+            return;
         }
+
+        const updateHeight = () => {
+            const element = document.getElementById('promo-banner-container');
+            if (element) {
+                const newHeight = element.offsetHeight;
+                setHeight(newHeight);
+                document.documentElement.style.setProperty('--banner-height', `${newHeight}px`);
+            }
+        };
+
+        updateHeight();
+        window.addEventListener('resize', updateHeight);
+        return () => window.removeEventListener('resize', updateHeight);
     }, [isVisible, coupon]);
 
     if (!isVisible || loading || !coupon) return null;
@@ -66,52 +76,54 @@ export default function PromoBanner() {
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: 'auto', opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
+                    id="promo-banner-container"
                     className="fixed top-0 left-0 right-0 isolate bg-gradient-to-r from-blue-700 via-blue-600 to-sky-500 text-white overflow-hidden shadow-lg z-[100]"
                 >
                     <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 mix-blend-soft-light pointer-events-none"></div>
                     
-                    <div className="relative z-10 max-w-7xl mx-auto px-4 py-2 sm:px-6 lg:px-8">
-                        <div className="flex items-center justify-between flex-wrap gap-x-6 gap-y-2">
-                            <div className="flex-1 flex items-center gap-x-4">
-                                <div className="hidden sm:flex h-8 w-8 items-center justify-center rounded-lg bg-white/20 backdrop-blur-sm">
+                    <div className="relative z-10 max-w-7xl mx-auto px-4 py-2 sm:py-3 sm:px-6 lg:px-8">
+                        <div className="flex flex-col sm:flex-row items-center justify-between gap-y-3 sm:gap-x-6">
+                            <div className="flex items-center gap-x-3 sm:gap-x-4 text-center sm:text-left">
+                                <div className="hidden md:flex h-8 w-8 items-center justify-center rounded-lg bg-white/20 backdrop-blur-sm">
                                     <Sparkles className="h-4 w-4 text-yellow-300" />
                                 </div>
-                                <p className="text-sm sm:text-base font-medium flex items-center flex-wrap gap-x-2">
-                                    <span className="bg-white/20 px-2 py-0.5 rounded backdrop-blur-sm text-xs uppercase tracking-wider font-bold">
+                                <div className="flex flex-col sm:flex-row items-center gap-x-2 gap-y-1">
+                                    <span className="bg-white/20 px-2 py-0.5 rounded backdrop-blur-sm text-[10px] uppercase tracking-wider font-bold w-fit">
                                         Limited Offer
                                     </span>
-                                    <span>
+                                    <p className="text-[11px] sm:text-sm font-medium">
                                         First 20 users get <span className="font-bold underline decoration-yellow-300 underline-offset-4">{coupon.discount_type === 'PERCENTAGE' ? `${coupon.discount_value}%` : `₹${coupon.discount_value}`} OFF</span> with code:
-                                    </span>
-                                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-sm font-black bg-yellow-400 text-slate-900 shadow-sm border border-yellow-200 uppercase tracking-tighter mx-1 animate-pulse">
-                                        {coupon.code}
-                                    </span>
-                                </p>
+                                        <span className="inline-flex items-center px-2 py-0.5 rounded-md text-xs sm:text-sm font-black bg-yellow-400 text-slate-900 shadow-sm border border-yellow-200 uppercase tracking-tighter mx-1 animate-pulse">
+                                            {coupon.code}
+                                        </span>
+                                    </p>
+                                </div>
                             </div>
 
-                            <div className="flex items-center gap-x-4">
-                                <div className="flex items-center bg-black/20 rounded-full px-3 py-1 backdrop-blur-md border border-white/10">
-                                    <div className="h-2 w-2 rounded-full bg-green-400 animate-ping mr-2"></div>
-                                    <span className="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-green-300">
-                                        {remaining} Slots Remaining
+                            <div className="flex items-center justify-center sm:justify-end gap-x-3 sm:gap-x-4 w-full sm:w-auto pr-8 sm:pr-0">
+                                <div className="flex items-center bg-black/20 rounded-full px-2.5 py-1 backdrop-blur-md border border-white/10">
+                                    <div className="h-1.5 w-1.5 rounded-full bg-green-400 animate-ping mr-2"></div>
+                                    <span className="text-[9px] sm:text-[11px] font-bold uppercase tracking-widest text-green-300 whitespace-nowrap">
+                                        {remaining} Slots Left
                                     </span>
                                 </div>
                                 
                                 <a
                                     href={import.meta.env.VITE_DASHBOARD_URL + "/auth/register"}
-                                    className="flex-none rounded-full bg-white px-4 py-1.5 text-xs sm:text-sm font-bold text-blue-600 shadow-xl hover:bg-yellow-400 hover:text-slate-900 transition-all duration-300 flex items-center gap-2 group"
+                                    className="flex-none rounded-full bg-white px-3 py-1 sm:px-4 sm:py-1.5 text-[10px] sm:text-xs font-bold text-blue-600 shadow-xl hover:bg-yellow-400 hover:text-slate-900 transition-all duration-300 flex items-center gap-1.5 sm:gap-2 group"
                                 >
-                                    Get Started <ArrowRight className="h-3 w-3 group-hover:translate-x-1 transition-transform" />
+                                    Register <ArrowRight className="h-3 w-3 group-hover:translate-x-1 transition-transform" />
                                 </a>
-
-                                <button
-                                    onClick={() => setIsVisible(false)}
-                                    className="text-white/70 hover:text-white transition-colors"
-                                >
-                                    <X className="h-5 w-5" />
-                                </button>
                             </div>
                         </div>
+
+                        <button
+                            onClick={() => setIsVisible(false)}
+                            className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 text-white/70 hover:text-white transition-colors hover:bg-white/10 rounded-full"
+                            aria-label="Close banner"
+                        >
+                            <X className="h-4 w-4" />
+                        </button>
                     </div>
                     
                     {/* Progress bar line */}

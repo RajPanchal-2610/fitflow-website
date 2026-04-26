@@ -2,7 +2,12 @@ import { motion } from 'framer-motion'
 
 export default function PrivacyPolicy() {
     return (
-        <div className="pt-32 pb-20">
+        <div 
+            className="pb-20"
+            style={{ 
+                paddingTop: 'calc(var(--banner-height, 0px) + var(--navbar-height, 0px) + 2rem)' 
+            }}
+        >
             <div className="container mx-auto px-6 max-w-4xl">
                 <motion.div 
                     initial={{ opacity: 0, y: 20 }}
