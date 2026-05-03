@@ -51,18 +51,22 @@ export default function PromoBanner() {
             return;
         }
 
-        const updateHeight = () => {
-            const element = document.getElementById('promo-banner-container');
-            if (element) {
-                const newHeight = element.offsetHeight;
-                setHeight(newHeight);
+        const bannerElement = document.getElementById('promo-banner-container');
+        if (!bannerElement) return;
+
+        const resizeObserver = new ResizeObserver((entries) => {
+            for (const entry of entries) {
+                const newHeight = entry.target.getBoundingClientRect().height;
                 document.documentElement.style.setProperty('--banner-height', `${newHeight}px`);
             }
-        };
+        });
 
-        updateHeight();
-        window.addEventListener('resize', updateHeight);
-        return () => window.removeEventListener('resize', updateHeight);
+        resizeObserver.observe(bannerElement);
+
+        return () => {
+            resizeObserver.disconnect();
+            document.documentElement.style.setProperty('--banner-height', '0px');
+        };
     }, [isVisible, coupon]);
 
     if (!isVisible || loading || !coupon) return null;

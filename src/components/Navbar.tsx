@@ -55,8 +55,11 @@ export default function Navbar() {
     return (
         <nav
             id="navbar"
-            style={{ top: 'var(--banner-height, 0px)' }}
-            className={`fixed left-0 right-0 z-[150] transition-all duration-500 ${scrolled || !isHome
+            style={{ 
+                top: 'var(--banner-height, 0px)',
+                transition: 'top 0.3s ease-out, background-color 0.5s ease, padding 0.5s ease' 
+            }}
+            className={`fixed left-0 right-0 z-[150] ${scrolled || !isHome
                 ? 'glass-strong shadow-xl shadow-blue-500/5 py-1.5'
                 : 'bg-transparent py-2.5 sm:py-4'
                 }`}
