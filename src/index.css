@@ -71,6 +71,7 @@
 html {
     scroll-behavior: smooth;
     scroll-padding-top: 80px;
+    font-size: 13px;
 }
 
 html.lenis,
