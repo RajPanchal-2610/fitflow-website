@@ -1,5 +1,6 @@
-import { Dumbbell, Twitter, Instagram, Linkedin, Youtube, Mail } from 'lucide-react'
+import { Twitter, Instagram, Linkedin, Youtube, Mail } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import logo from '../assets/logo.png'
 
 const footerLinks = {
     Product: [
@@ -50,11 +51,9 @@ export default function Footer() {
                     {/* Brand Column */}
                     <div className="lg:col-span-2">
                         <Link to="/" className="flex items-center gap-3 mb-8 hover:opacity-80 transition-opacity">
-                            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 via-sky-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-blue-500/20">
-                                <Dumbbell className="w-6 h-6 text-white" />
-                            </div>
+                            <img src={logo} alt="Gymatrix Logo" className="w-14 h-14 object-contain" />
                             <span className="text-2xl font-black text-slate-900 tracking-tight">
-                                Fit<span className="gradient-text">Flow</span>
+                                Gy<span className="gradient-text">matrix</span>
                             </span>
                         </Link>
                         <p className="text-base text-slate-500 leading-relaxed mb-8 max-w-xs font-medium">
@@ -115,7 +114,7 @@ export default function Footer() {
                 {/* Bottom Bar */}
                 <div className="mt-20 pt-10 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-8">
                     <p className="text-sm text-slate-400 font-medium text-center sm:text-left">
-                        © {new Date().getFullYear()} FitFlow. All rights reserved. Empowering fitness communities worldwide.
+                        © {new Date().getFullYear()} Gymatrix. All rights reserved. Empowering fitness communities worldwide.
                     </p>
 
                     <div className="flex items-center gap-4">

@@ -13,7 +13,7 @@ const faqs = [
     },
     {
         question: 'What payment methods do you support?',
-        answer: 'FitFlow supports UPI, credit/debit cards, net banking, and wallet payments. You can track cash payments manually as well. All amounts are displayed in ₹ (INR).',
+        answer: 'Gymatrix supports UPI, credit/debit cards, net banking, and wallet payments. You can track cash payments manually as well. All amounts are displayed in ₹ (INR).',
     },
     {
         question: 'Is my data secure?',
@@ -47,7 +47,7 @@ export default function FAQ() {
                         <span className="gradient-text">Questions</span>
                     </h2>
                     <p className="text-slate-500 text-lg leading-relaxed">
-                        Everything you need to know about FitFlow.
+                        Everything you need to know about Gymatrix.
                     </p>
                 </div>
 

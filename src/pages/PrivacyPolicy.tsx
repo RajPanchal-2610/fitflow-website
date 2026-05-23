@@ -25,7 +25,7 @@ export default function PrivacyPolicy() {
                         <section className="space-y-4">
                             <h2 className="text-2xl font-bold text-slate-800">1. Introduction</h2>
                             <p className="text-slate-600 leading-relaxed">
-                                FitFlow ("we", "us", or "our") respects your privacy and is committed to protecting it through our compliance with this policy. 
+                                Gymatrix ("we", "us", or "our") respects your privacy and is committed to protecting it through our compliance with this policy. 
                                 This policy describes the types of information we may collect from you or that you may provide when you visit our website and use our platform.
                             </p>
                         </section>
@@ -48,7 +48,7 @@ export default function PrivacyPolicy() {
                                 We use information that we collect about you or that you provide to us, including any personal information:
                             </p>
                             <ul className="list-disc pl-6 text-slate-600 space-y-2">
-                                <li>To provide you with the FitFlow platform and its services.</li>
+                                <li>To provide you with the Gymatrix platform and its services.</li>
                                 <li>To manage your account and billing.</li>
                                 <li>To notify you about changes to our website or any products or services we offer.</li>
                                 <li>To allow you to participate in interactive features on our platform.</li>
@@ -68,7 +68,7 @@ export default function PrivacyPolicy() {
                             <p className="text-slate-600 leading-relaxed">
                                 To ask questions or comment about this privacy policy and our privacy practices, contact us at:
                                 <br />
-                                <span className="font-bold text-blue-600">privacy@fitflow.app</span>
+                                <span className="font-bold text-blue-600">privacy@gymatrix.in</span>
                             </p>
                         </section>
                     </div>

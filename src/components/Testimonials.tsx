@@ -7,7 +7,7 @@ const testimonials = [
         name: 'Rajesh Sharma',
         role: 'Owner',
         gym: 'Iron Paradise Gym, Delhi',
-        quote: 'FitFlow completely transformed how we manage our gym. Payment tracking alone saved us ₹50,000 in missed dues in the first month!',
+        quote: 'Gymatrix completely transformed how we manage our gym. Payment tracking alone saved us ₹50,000 in missed dues in the first month!',
         rating: 5,
     },
     {
@@ -21,21 +21,21 @@ const testimonials = [
         name: 'Vikram Singh',
         role: 'Founder',
         gym: 'PowerHouse Fitness, Bangalore',
-        quote: 'We manage 3 locations with FitFlow. The multi-gym support and inventory tracking features are game-changers for scaling.',
+        quote: 'We manage 3 locations with Gymatrix. The multi-gym support and inventory tracking features are game-changers for scaling.',
         rating: 5,
     },
     {
         name: 'Anjali Reddy',
         role: 'Owner',
         gym: 'FlexFit Gym, Hyderabad',
-        quote: 'Smart alerts for expiring memberships helped us retain 30% more members. The ROI on FitFlow is incredible.',
+        quote: 'Smart alerts for expiring memberships helped us retain 30% more members. The ROI on Gymatrix is incredible.',
         rating: 5,
     },
     {
         name: 'Arjun Patel',
         role: 'Co-founder',
         gym: 'Elite Fitness Club, Ahmedabad',
-        quote: 'Moving from spreadsheets to FitFlow was the best decision for our business. Revenue analytics give us insights we never had before.',
+        quote: 'Moving from spreadsheets to Gymatrix was the best decision for our business. Revenue analytics give us insights we never had before.',
         rating: 5,
     },
     {
@@ -71,7 +71,7 @@ export default function Testimonials() {
                         Across India
                     </h2>
                     <p className="text-zinc-400 max-w-2xl mx-auto text-lg">
-                        Don't take our word for it — hear from gym owners who are growing their business with FitFlow.
+                        Don't take our word for it — hear from gym owners who are growing their business with Gymatrix.
                     </p>
                 </div>
 

@@ -90,7 +90,7 @@ export default function ContactUs() {
                         Get in Touch
                     </h1>
                     <p className="text-xl text-slate-600 mb-12">
-                        Have questions about FitFlow? Our team is here to help you optimize your gym membership management and operations.
+                        Have questions about Gymatrix? Our team is here to help you optimize your gym membership management and operations.
                     </p>
                 </motion.div>
 
@@ -103,7 +103,7 @@ export default function ContactUs() {
                             </div>
                             <div>
                                 <h3 className="font-bold text-slate-900 mb-1">Email Us</h3>
-                                <p className="text-slate-600 font-medium">hello@fitflow.app</p>
+                                <p className="text-slate-600 font-medium">hello@gymatrix.in</p>
                             </div>
                         </div>
 

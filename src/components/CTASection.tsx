@@ -27,7 +27,7 @@ export default function CTASection() {
                             <span className="gradient-text">Your Gym?</span>
                         </h2>
                         <p className="text-slate-500 text-lg sm:text-xl max-w-2xl mx-auto mb-10 leading-relaxed font-medium">
-                            Join the savvy gym owners who are already managing smarter with FitFlow. Start your free trial today — no credit card needed.
+                            Join the savvy gym owners who are already managing smarter with Gymatrix. Start your free trial today — no credit card needed.
                         </p>
                         <div className="flex flex-col items-center justify-center gap-6">
                             <a

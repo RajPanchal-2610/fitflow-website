@@ -36,7 +36,7 @@ export default function DashboardShowcase() {
                                 <div className="w-3 h-3 rounded-full bg-emerald-400" />
                                 <div className="ml-6 flex-1 max-w-md h-7 bg-white rounded-md border border-slate-200 flex items-center px-3 gap-2 shadow-sm">
                                     <div className="w-2.5 h-2.5 rounded-full bg-blue-400" />
-                                    <span className="text-[10px] text-slate-500 font-medium tracking-tight">app.fitflow.in/dashboard</span>
+                                    <span className="text-[10px] text-slate-500 font-medium tracking-tight">app.gymatrix.in/dashboard</span>
                                 </div>
                             </div>
 

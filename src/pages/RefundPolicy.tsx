@@ -25,7 +25,7 @@ export default function RefundPolicy() {
                     </div>
 
                     <p className="text-xl text-slate-600 mb-12 leading-relaxed">
-                        At FitFlow, we are committed to providing you with a high-quality gym management platform. 
+                        At Gymatrix, we are committed to providing you with a high-quality gym management platform. 
                         We offer a clear and fair refund policy to ensure your satisfaction.
                     </p>
 
@@ -34,7 +34,7 @@ export default function RefundPolicy() {
                             <ShieldCheck className="w-10 h-10 text-green-600 mb-4" />
                             <h3 className="text-xl font-bold mb-3 text-slate-900">Subscription Refunds</h3>
                             <p className="text-slate-600 leading-relaxed">
-                                FitFlow is a subscription-based service. Billing occurs in advance on a monthly or annual basis. 
+                                Gymatrix is a subscription-based service. Billing occurs in advance on a monthly or annual basis. 
                                 Payments are non-refundable for the period already paid.
                             </p>
                         </div>
@@ -71,7 +71,7 @@ export default function RefundPolicy() {
                                 If you have any questions regarding your refund or subscription, please don't hesitate to reach out.
                             </p>
                             <a 
-                                href="mailto:billing@fitflow.app" 
+                                href="mailto:billing@gymatrix.in" 
                                 className="inline-block bg-blue-600 text-white px-8 py-3 rounded-full font-bold hover:bg-blue-700 transition-colors"
                             >
                                 Contact Billing Support

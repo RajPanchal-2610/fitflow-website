@@ -17,7 +17,7 @@ const features = [
         icon: ChevronRight, // Will replace with a better icon if needed, but keeping consistent for now
         title: 'Membership Plans',
         subtitle: 'Flexible Plan Structuring',
-        description: 'Create and manage diverse membership tiers. Whether it is monthly recurring or fixed-term packages, FitFlow gives you total pricing flexibility.',
+        description: 'Create and manage diverse membership tiers. Whether it is monthly recurring or fixed-term packages, Gymatrix gives you total pricing flexibility.',
         points: ['Custom Plan Creation', 'Duration Management', 'Pricing Flexibility', 'Renewal Automation'],
         color: 'indigo',
     },

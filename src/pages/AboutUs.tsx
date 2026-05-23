@@ -20,7 +20,7 @@ export default function AboutUs() {
                         We're on a Mission to Streamline Fitness.
                     </h1>
                     <p className="text-xl text-slate-600 mb-12">
-                        FitFlow is a comprehensive gym management platform designed to help gym owners focus on what matters most: their members. 
+                        Gymatrix is a comprehensive gym management platform designed to help gym owners focus on what matters most: their members. 
                         We combine powerful technology with intuitive design to simplify daily operations and accelerate growth.
                     </p>
                 </motion.div>
@@ -35,10 +35,10 @@ export default function AboutUs() {
                     >
                         <h2 className="text-3xl font-bold text-slate-900 line-clamp-2">Our Story</h2>
                         <p className="text-slate-600 leading-relaxed">
-                            Founded by fitness enthusiasts and software engineers, FitFlow was born from a simple observation: gym management shouldn't be a struggle. We saw owners spending hours on paperwork, member tracking, and inefficient scheduling.
+                            Founded by fitness enthusiasts and software engineers, Gymatrix was born from a simple observation: gym management shouldn't be a struggle. We saw owners spending hours on paperwork, member tracking, and inefficient scheduling.
                         </p>
                         <p className="text-slate-600 leading-relaxed">
-                            We set out to build a platform that automates the mundane, provides actionable insights, and creates a seamless experience for both staff and members. Today, FitFlow is the backbone of modern fitness centers worldwide.
+                            We set out to build a platform that automates the mundane, provides actionable insights, and creates a seamless experience for both staff and members. Today, Gymatrix is the backbone of modern fitness centers worldwide.
                         </p>
                     </motion.div>
 
@@ -76,7 +76,7 @@ export default function AboutUs() {
                     
                     <h2 className="text-3xl font-bold mb-6">Ready to transform your gym management?</h2>
                     <p className="text-blue-100 mb-8 max-w-2xl mx-auto text-lg leading-relaxed">
-                        Join thousands of fitness centers that have scaled their operations with FitFlow. 
+                        Join thousands of fitness centers that have scaled their operations with Gymatrix. 
                         Let's build a stronger fitness community together.
                     </p>
                     <button className="bg-white text-blue-600 px-8 py-4 rounded-full font-bold hover:shadow-xl hover:scale-105 transition-all">

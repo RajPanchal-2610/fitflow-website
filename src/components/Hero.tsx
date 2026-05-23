@@ -33,7 +33,7 @@ export default function Hero() {
 
                 {/* Sub-headline */}
                 <p className="animate-slide-up-delay text-lg sm:text-xl text-slate-600 max-w-2xl mx-auto mb-10 leading-relaxed opacity-0">
-                    FitFlow gives you all the tools to manage members, track payments, and grow your fitness business — all in one beautiful dashboard.
+                    Gymatrix gives you all the tools to manage members, track payments, and grow your fitness business — all in one beautiful dashboard.
                 </p>
 
                 {/* CTAs */}
@@ -59,7 +59,7 @@ export default function Hero() {
                         <div className="bg-white">
                             <img
                                 src={dashboardMockup}
-                                alt="FitFlow Dashboard Mockup"
+                                alt="Gymatrix Dashboard Mockup"
                                 className="w-full h-auto block shadow-inner"
                                 loading="eager"
                             />

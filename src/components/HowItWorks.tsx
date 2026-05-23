@@ -89,7 +89,7 @@ export default function HowItWorks() {
                         <div className="text-center lg:text-left">
                             <h3 className="text-3xl sm:text-5xl font-black text-white mb-6">Experience the difference.</h3>
                             <p className="text-slate-400 text-lg max-w-xl">
-                                Join the elite group of forward-thinking gym owners who have reclaimed their time and boosted their revenue with FitFlow.
+                                Join the elite group of forward-thinking gym owners who have reclaimed their time and boosted their revenue with Gymatrix.
                             </p>
                         </div>
                         <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">

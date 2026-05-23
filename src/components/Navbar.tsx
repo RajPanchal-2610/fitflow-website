@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
-import { Menu, X, Dumbbell } from 'lucide-react'
+import { Menu, X } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
+import logo from '../assets/logo.png'
 
 const navLinks = [
     { label: 'Home', href: '/' },
@@ -55,9 +56,9 @@ export default function Navbar() {
     return (
         <nav
             id="navbar"
-            style={{ 
+            style={{
                 top: 'var(--banner-height, 0px)',
-                transition: 'top 0.3s ease-out, background-color 0.5s ease, padding 0.5s ease' 
+                transition: 'top 0.3s ease-out, background-color 0.5s ease, padding 0.5s ease'
             }}
             className={`fixed left-0 right-0 z-[150] ${scrolled || !isHome
                 ? 'glass-strong shadow-xl shadow-blue-500/5 py-1.5'
@@ -67,11 +68,9 @@ export default function Navbar() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between">
                 {/* Logo */}
                 <Link to="/" className="flex items-center gap-2.5 group">
-                    <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-blue-600 via-sky-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-blue-500/20 group-hover:shadow-blue-500/40 transition-all duration-300">
-                        <Dumbbell className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
-                    </div>
+                    <img src={logo} alt="Gymatrix Logo" className="w-12 h-12 sm:w-14 sm:h-14 object-contain" />
                     <span className="text-xl sm:text-2xl font-black tracking-tight text-slate-900">
-                        Fit<span className="gradient-text">Flow</span>
+                        Gy<span className="gradient-text">matrix</span>
                     </span>
                 </Link>
 
@@ -80,7 +79,7 @@ export default function Navbar() {
                     {navLinks.map((link) => {
                         const isHash = link.href.startsWith('/#')
                         const isHomeLink = link.href === '/'
-                        
+
                         if ((isHash || isHomeLink) && isHome) {
                             return (
                                 <a
