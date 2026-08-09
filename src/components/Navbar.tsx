@@ -8,15 +8,34 @@ const navLinks = [
     { label: 'Features', href: '/#features' },
     { label: 'How It Works', href: '/#how-it-works' },
     { label: 'Pricing', href: '/#pricing' },
+    { label: 'Trainers', href: '/trainers' },
     { label: 'Testimonials', href: '/#testimonials' },
     { label: 'FAQ', href: '/#faq' },
 ]
 
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000'
+
 export default function Navbar() {
     const [scrolled, setScrolled] = useState(false)
     const [mobileOpen, setMobileOpen] = useState(false)
+    const [hasTrainers, setHasTrainers] = useState(false)
     const location = useLocation()
     const isHome = location.pathname === '/'
+
+    useEffect(() => {
+        const checkTrainers = async () => {
+            try {
+                const response = await fetch(`${BACKEND_URL}/api/public/trainers?limit=1`)
+                if (response.ok) {
+                    const data = await response.json()
+                    setHasTrainers(data.pagination?.total > 0)
+                }
+            } catch (err) {
+                console.error("Error checking trainer availability:", err)
+            }
+        }
+        checkTrainers()
+    }, [])
 
     useEffect(() => {
         const handleScroll = () => setScrolled(window.scrollY > 20)
@@ -37,6 +56,13 @@ export default function Navbar() {
             window.removeEventListener('resize', updateHeight);
         }
     }, [])
+
+    const activeLinks = navLinks.filter(link => {
+        if (link.href === '/trainers') {
+            return hasTrainers
+        }
+        return true
+    })
 
     const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
         if (href === '/' && isHome) {
@@ -76,7 +102,7 @@ export default function Navbar() {
 
                 {/* Desktop Links */}
                 <div className="hidden md:flex items-center gap-10">
-                    {navLinks.map((link) => {
+                    {activeLinks.map((link) => {
                         const isHash = link.href.startsWith('/#')
                         const isHomeLink = link.href === '/'
 
@@ -142,7 +168,7 @@ export default function Navbar() {
                     }`}
             >
                 <div className="px-6 py-6 flex flex-col gap-4">
-                    {navLinks.map((link) => {
+                    {activeLinks.map((link) => {
                         const isHash = link.href.startsWith('/#')
                         const isHomeLink = link.href === '/'
 
